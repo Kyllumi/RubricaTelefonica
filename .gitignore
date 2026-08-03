@@ -1,0 +1,15 @@
+# File di configurazione con credenziali sensibili
+hibernate.cfg.xml
+
+# Cartelle di build (generate da Eclipse e Maven)
+target/
+build/
+
+# File e cartelle interne di configurazione Eclipse
+.settings/
+.classpath
+.project
+
+# File di sistema
+.DS_Store
+Thumbs.db

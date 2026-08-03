@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body onload="renderAll()">
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Cognome</th>
+                <th>Email</th>
+                <th>Telefono</th>
+            </tr>
+        </thead>
+        <tbody id="corpoTabella">
+
+        </tbody>
+    </table>
+
+    <script>
+        const db = {
+            "contatti": [
+                { "id": 1, "nome": "Alessandro", "cognome": "Verdi", "telefono": "+39 333 1234567", "email": "alessandro.verdi@example.com" },
+                { "id": 2, "nome": "Giulia", "cognome": "Bianchi", "telefono": "+39 347 9876543", "email": "giulia.bianchi@example.com" },
+                { "id": 3, "nome": "Marco", "cognome": "Neri", "telefono": "+39 320 5556677", "email": "marco.neri@example.com" }
+            ]
+        };
+        function renderAll() {
+            const body = document.getElementById("corpoTabella");
+            body.innerHTML = "";
+            const contatti = db.contatti;
+            contatti.forEach(c => {
+                body.innerHTML += `
+                <tr class="contact-row">
+                    <td><strong>${c.nome}</strong></td>
+                    <td>${c.cognome}</td>
+                    <td>${c.email}</td>
+                    <td>${c.telefono}</td>
+                </tr>`;
+            })
+        }
+            /*
+    createElement('tr')
+    appendChild()
+    
+    1 deve recuperare il body della tabella
+    2 poi deve modificare l' INNERHTML del body
+    3 poi per ogni elemento in database aggiunge una riga alla tabella e scrive nella colonna opportuna
+
+    */
+        
+    </script>
+</body>
+
+</html>
